@@ -30,6 +30,65 @@ describe("LoginPage and AuthContext API integration", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Please enter your email address.");
   });
 
+  it("allows user to sign up via POST /auth/register and then sign in", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi
+      .spyOn(global, "fetch")
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 201,
+        json: async () => ({
+          success: true,
+          customer: {
+            _id: "c2",
+            name: "Ved Patel",
+            email: "ved@swiftparcel.com",
+            role: "customer",
+          },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          success: true,
+          token: "jwt-new-user",
+          role: "customer",
+          customer: {
+            _id: "c2",
+            name: "Ved Patel",
+            email: "ved@swiftparcel.com",
+          },
+        }),
+      });
+
+    renderWithAuth(
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/book" element={<p>booked-redirect-ok</p>} />
+      </Routes>
+    );
+
+    await user.click(screen.getByRole("tab", { name: "Sign Up" }));
+    await user.type(screen.getByLabelText("Full Name"), "Ved Patel");
+    await user.type(screen.getByLabelText("Phone Number"), "9876543210");
+    await user.type(screen.getByLabelText("Email"), "ved@swiftparcel.com");
+    await user.type(screen.getByLabelText("Password"), "Swift@123");
+    await user.click(screen.getByRole("button", { name: "Sign Up" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("Account created!");
+    });
+    expect(fetchMock.mock.calls[0][0]).toContain("/auth/register");
+
+    await user.type(screen.getByLabelText("Password"), "Swift@123");
+    await user.click(screen.getByRole("button", { name: "Login" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("booked-redirect-ok")).toBeInTheDocument();
+    });
+  });
+
   it("logs in via API, stores customer, token and role, and supports logout", async () => {
     const user = userEvent.setup();
     vi.spyOn(global, "fetch").mockResolvedValueOnce({

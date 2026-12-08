@@ -8,6 +8,37 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [role, setRole] = useState(null);
 
+  const register = async ({ name, email, password, phone }) => {
+    try {
+      const response = await fetch(`${API_URL}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+          phone: phone.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        return {
+          ok: false,
+          message: data.message || "Unable to create account.",
+        };
+      }
+
+      return { ok: true, customer: data.customer };
+    } catch {
+      return {
+        ok: false,
+        message: "Unable to connect to the server. Please try again.",
+      };
+    }
+  };
+
   const login = async (email, password) => {
     try {
       const response = await fetch(`${API_URL}/auth/login`, {
@@ -55,6 +86,7 @@ export function AuthProvider({ children }) {
       customer,
       token,
       role,
+      register,
       login,
       logout,
     }),

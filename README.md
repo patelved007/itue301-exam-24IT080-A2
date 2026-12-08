@@ -197,7 +197,7 @@ SwiftParcel models domain entities (`auth`, `hubs`, `parcels`) as pluralized res
 | Build Configuration | Main JS Bundle (`index-*.js`) | Main JS Gzip | Separate `AgentPanel` Chunk | CSS Bundle |
 |---|---|---|---|---|
 | **Before Lazy Loading** (Task 1, eager import) | `182.91 kB` | `58.83 kB` | None (`0 kB`) | `9.91 kB` |
-| **After Lazy Loading** (Task 2, `React.lazy()`) | `181.75 kB` | `59.00 kB` | `5.38 kB` (`gzip: 1.96 kB`) | `10.44 kB` |
+| **After Lazy Loading** (Task 2+, `React.lazy()`) | `183.88 kB` | `59.45 kB` | `5.38 kB` (`gzip: 1.96 kB`) | `10.90 kB` |
 
 > **Manual Browser Evidence Checklist:** Capture a screenshot of `vite build` output showing `dist/assets/AgentPanel-*.js` and a Chrome DevTools **Network** tab screenshot under **Slow 3G** proving `AgentPanel-*.js` is fetched only when navigating to `/agent`.
 

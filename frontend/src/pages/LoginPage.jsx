@@ -74,7 +74,7 @@ export default function LoginPage() {
       setName("");
       setPhone("");
       setPassword("");
-      setSuccess("Account created! Please sign in with your email and password.");
+      setSuccess("Account created! Please log in with your email and password.");
       return;
     }
 
@@ -114,7 +114,7 @@ export default function LoginPage() {
             className={`auth-tab ${mode === "login" ? "auth-tab-active" : ""}`}
             onClick={() => switchMode("login")}
           >
-            Sign In
+            Log In
           </button>
           <button
             type="button"
@@ -127,7 +127,7 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <h2>{mode === "register" ? "Create account" : "Sign in"}</h2>
+        <h2>{mode === "register" ? "Create account" : "Log in"}</h2>
         <p className="muted">
           {mode === "register"
             ? "Register as a SwiftParcel customer to start booking parcels."
@@ -210,7 +210,7 @@ export default function LoginPage() {
             {submitting
               ? mode === "register"
                 ? "Creating account..."
-                : "Signing in..."
+                : "Logging in..."
               : mode === "register"
               ? "Sign Up"
               : "Login"}

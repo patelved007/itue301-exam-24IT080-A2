@@ -10,6 +10,9 @@ const {
 const authRoutes = require("./routes/authRoutes");
 const hubRoutes = require("./routes/hubRoutes");
 const parcelRoutes = require("./routes/parcelRoutes");
+const { registerNotificationListener } = require("./listeners/notificationListener");
+
+registerNotificationListener();
 
 const app = express();
 

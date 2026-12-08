@@ -1,5 +1,7 @@
+const Customer = require("../models/Customer");
 const Hub = require("../models/Hub");
 const Parcel = require("../models/Parcel");
+const parcelEvents = require("../events/parcelEvents");
 
 const ALLOWED_NEXT_STATUS = {
   booked: "in-transit",
@@ -58,6 +60,13 @@ async function bookParcel(req, res, next) {
       serviceType,
       charge,
       status: "booked",
+    });
+
+    const customer = await Customer.findById(req.user.id).select("email").lean();
+    parcelEvents.emit("parcel-booked", {
+      trackingId: parcel.trackingId,
+      destinationCity: parcel.destinationCity,
+      customerEmail: customer ? customer.email : "unknown@swiftparcel.com",
     });
 
     return res.status(201).json({

@@ -1,0 +1,818 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 10193 >>
+stream
+0.078 0.129 0.239 rg
+45 725 505 62 re f
+0.988 0.639 0.067 rg
+45 722 505 4 re f
+BT
+/F2 17 Tf
+1 1 1 rg
+1 0 0 1 60 760 Tm
+(SwiftParcel - ITUE301 Set A Examination Report) Tj
+ET
+BT
+/F1 9.5 Tf
+0.85 0.89 0.94 rg
+1 0 0 1 60 740 Tm
+(Student ID: 24IT080 | Batch: A2 | Tagline: Your Parcel. Our Priority. | Repo: itue301-exam-24IT080-A2) Tj
+ET
+BT
+/F2 12.5 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 45 696 Tm
+(1. Architecture & Implemented Tasks \(Tasks 1 - 5\)) Tj
+ET
+0.886 0.91 0.941 RG 1 w
+45 691 m 550 691 l S
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 677 Tm
+(Frontend \(Tasks 1 & 2\): React 18, Vite 6, React Router DOM v6, AuthContext \(useState +) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 663.5 Tm
+(useContext\), Fetch API, and custom responsive CSS \(#14213D Navy, #FCA311 Orange, #FFFFFF,) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 650 Tm
+(#F8FAFC, #334155\). Routes: / \(LoginPage\), /book \(BookParcelPage with live derived charge\),) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 636.5 Tm
+(/my-parcels \(MyParcelsPage with ParcelCard, client-side status filter dropdown, and MongoDB) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 623 Tm
+(_id cancel\), and /agent \(lazy-loaded AgentPanel via React.lazy + Suspense\).) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 606.5 Tm
+(Backend \(Tasks 3, 4 & 5\): Node.js, Express.js \(CommonJS\), Mongoose \(Customer, Hub, Parcel with) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 593 Tm
+(compound index { customerId: 1, createdAt: -1 }\), bcrypt, jsonwebtoken \(1h JWT { id, role }\),) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 579.5 Tm
+(node-cache \(60s TTL on hubs:all\), and Node.js EventEmitter. Enforces middleware order) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 566 Tm
+(\(requestLogger -> express.json -> routers -> 404 -> errorHandler\), server-side pricing,) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 552.5 Tm
+(non-operational hub rejection, owner-only cancel, sequential status updates, and Mongoose) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 539 Tm
+(error mapping \(ValidationError->400, 11000->409, CastError->400\).) Tj
+ET
+BT
+/F2 12.5 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 45 512.5 Tm
+(2. REST API Endpoints & Richardson Maturity Model) Tj
+ET
+0.886 0.91 0.941 RG 1 w
+45 507.5 m 550 507.5 l S
+0.078 0.129 0.239 rg
+45 479.5 505 16 re f
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 50 483.5 Tm
+(Method) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 95 483.5 Tm
+(Endpoint) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 245 483.5 Tm
+(Access) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 315 483.5 Tm
+(Behavior) Tj
+ET
+0.973 0.98 0.988 rg
+0.85 0.88 0.92 RG
+45 463.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 467.5 Tm
+(POST) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 467.5 Tm
+(/api/v1/auth/register) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 467.5 Tm
+(Public) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 467.5 Tm
+(Register customer \(bcrypt hash, forced role: customer\)) Tj
+ET
+1 1 1 rg
+0.85 0.88 0.92 RG
+45 449.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 453.5 Tm
+(POST) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 453.5 Tm
+(/api/v1/auth/login) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 453.5 Tm
+(Public) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 453.5 Tm
+(Verify bcrypt password, issue 1h JWT { id, role }) Tj
+ET
+0.973 0.98 0.988 rg
+0.85 0.88 0.92 RG
+45 435.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 439.5 Tm
+(GET) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 439.5 Tm
+(/api/v1/hubs) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 439.5 Tm
+(Public) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 439.5 Tm
+(List hubs with node-cache \(X-Cache: MISS/HIT\)) Tj
+ET
+1 1 1 rg
+0.85 0.88 0.92 RG
+45 421.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 425.5 Tm
+(PATCH) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 425.5 Tm
+(/api/v1/hubs/:id) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 425.5 Tm
+(Agent) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 425.5 Tm
+(Update hub and invalidate cache \(cache.del hubs:all\)) Tj
+ET
+0.973 0.98 0.988 rg
+0.85 0.88 0.92 RG
+45 407.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 411.5 Tm
+(POST) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 411.5 Tm
+(/api/v1/parcels) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 411.5 Tm
+(Customer) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 411.5 Tm
+(Validate hub, compute charge, emit parcel-booked \(201\)) Tj
+ET
+1 1 1 rg
+0.85 0.88 0.92 RG
+45 393.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 397.5 Tm
+(GET) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 397.5 Tm
+(/api/v1/parcels/my) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 397.5 Tm
+(Customer) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 397.5 Tm
+(List customer parcels newest first + populate originHubId) Tj
+ET
+0.973 0.98 0.988 rg
+0.85 0.88 0.92 RG
+45 379.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 383.5 Tm
+(PATCH) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 383.5 Tm
+(/api/v1/parcels/:id/cancel) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 383.5 Tm
+(Owner only) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 383.5 Tm
+(Cancel parcel only if status is booked) Tj
+ET
+1 1 1 rg
+0.85 0.88 0.92 RG
+45 365.5 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 369.5 Tm
+(PATCH) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 95 369.5 Tm
+(/api/v1/parcels/:id/status) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 245 369.5 Tm
+(Agent) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 315 369.5 Tm
+(Sequential transition: booked->in-transit->out-for-delivery->delivered) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 357.5 Tm
+(Richardson Maturity Model: Level 2 - The API models plural resource URIs \(/auth, /hubs,) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 344 Tm
+(/parcels\) with appropriate HTTP verbs \(GET, POST, PATCH\) and status codes \(200, 201, 400, 401,) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 330.5 Tm
+(403, 404, 409, 500\), without embedding HATEOAS hypermedia links \(Level 3\).) Tj
+ET
+BT
+/F2 12.5 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 45 304 Tm
+(3. Measured Lazy Loading Bundle Sizes \(Vite Production Build\)) Tj
+ET
+0.886 0.91 0.941 RG 1 w
+45 299 m 550 299 l S
+0.078 0.129 0.239 rg
+45 271 505 15 re f
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 50 275 Tm
+(Configuration) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 205 275 Tm
+(Main JS Bundle) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 355 275 Tm
+(Gzip) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 405 275 Tm
+(Separate Chunk) Tj
+ET
+0.973 0.98 0.988 rg
+0.85 0.88 0.92 RG
+45 256 505 14 re B
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 50 260 Tm
+(Before Lazy Loading \(Task 1\)) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 205 260 Tm
+(index-BftbYtE7.js \(182.91 kB\)) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 355 260 Tm
+(58.83 kB) Tj
+ET
+BT
+/F3 7.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 405 260 Tm
+(None \(0 kB\)) Tj
+ET
+1 1 1 rg
+0.85 0.88 0.92 RG
+45 242 505 14 re B
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 50 246 Tm
+(After Lazy Loading \(Task 2\)) Tj
+ET
+BT
+/F3 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 205 246 Tm
+(index-BHG2-PpF.js \(181.75 kB\)) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 355 246 Tm
+(59.00 kB) Tj
+ET
+BT
+/F3 7.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 405 246 Tm
+(AgentPanel-khbgfK2p.js \(5.38 kB | gzip 1.96 kB\)) Tj
+ET
+BT
+/F2 12.5 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 45 224 Tm
+(4. Measured Cache MISS vs HIT Response Times \(GET /api/v1/hubs\)) Tj
+ET
+0.886 0.91 0.941 RG 1 w
+45 219 m 550 219 l S
+0.078 0.129 0.239 rg
+45 191 505 15 re f
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 50 195 Tm
+(Request Type) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 190 195 Tm
+(Attempt 1) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 275 195 Tm
+(Attempt 2) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 360 195 Tm
+(Attempt 3) Tj
+ET
+BT
+/F2 8.5 Tf
+1 1 1 rg
+1 0 0 1 445 195 Tm
+(Average) Tj
+ET
+0.973 0.98 0.988 rg
+0.85 0.88 0.92 RG
+45 176 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 180 Tm
+(MISS \(X-Cache: MISS\)) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 190 180 Tm
+(58.79 ms) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 275 180 Tm
+(5.16 ms) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 360 180 Tm
+(6.35 ms) Tj
+ET
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 445 180 Tm
+(23.43 ms) Tj
+ET
+1 1 1 rg
+0.85 0.88 0.92 RG
+45 162 505 14 re B
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 50 166 Tm
+(HIT \(X-Cache: HIT\)) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 190 166 Tm
+(2.92 ms) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 275 166 Tm
+(2.66 ms) Tj
+ET
+BT
+/F1 8 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 360 166 Tm
+(1.73 ms) Tj
+ET
+BT
+/F2 8 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 445 166 Tm
+(2.44 ms) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 156 Tm
+(A cache MISS queries MongoDB and stores the result in node-cache \(60s TTL\), whereas a cache) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 142.5 Tm
+(HIT returns the cached payload directly from process memory.) Tj
+ET
+BT
+/F2 12.5 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 45 116 Tm
+(5. EventEmitter Logs & 3-Instance Scaling Analysis) Tj
+ET
+0.886 0.91 0.941 RG 1 w
+45 111 m 550 111 l S
+0.945 0.961 0.976 rg
+0.8 0.84 0.88 RG
+45 55 505 42 re B
+BT
+/F3 7.5 Tf
+0.1 0.15 0.25 rg
+1 0 0 1 52 85 Tm
+([NOTIFY] start 2026-12-08T09:36:45.251Z | trackingId=SP17967226051264224 destination=Vadodara) Tj
+ET
+BT
+/F3 7.5 Tf
+0.1 0.15 0.25 rg
+1 0 0 1 52 73 Tm
+([POST /api/v1/parcels] 201 131ms) Tj
+ET
+BT
+/F3 7.5 Tf
+0.1 0.15 0.25 rg
+1 0 0 1 52 61 Tm
+([NOTIFY] done 2026-12-08T09:36:47.259Z | SMS dispatched for SP17967226051264224) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 45 Tm
+(Scaling Analysis \(3 Instances Behind Load Balancer\): In-memory node-cache creates stale data) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 31.5 Tm
+(across instances because PATCH /hubs/:id only invalidates the instance handling that request,) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 18 Tm
+(and in-process EventEmitter events are not shared across processes. Replacing node-cache with) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 4.5 Tm
+(Redis and replacing EventEmitter with RabbitMQ or Kafka keeps cache and events shared) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 -9 Tm
+(externally so all API instances remain stateless.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3181 >>
+stream
+BT
+/F2 12.5 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 45 770 Tm
+(6. Required Verification Screenshots \(Capture Manually\)) Tj
+ET
+0.886 0.91 0.941 RG 1 w
+45 765 m 550 765 l S
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 751 Tm
+(All automated unit/integration tests pass \(Frontend: 9/9 Vitest tests; Backend: 13/13 Node) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 737.5 Tm
+(tests\). Capture the following 8 live environment screenshots and attach them here before final) Tj
+ET
+BT
+/F1 9.5 Tf
+0.2 0.255 0.333 rg
+1 0 0 1 45 724 Tm
+(submission:) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 645.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 687.5 Tm
+(1. MyParcelsPage UI) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 671.5 Tm
+([Screenshot Placeholder] Capture live MyParcelsPage showing ParcelCards, status badges, and status filter dropdown.) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 573.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 615.5 Tm
+(2. Postman POST /api/v1/parcels \(HTTP 201\)) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 599.5 Tm
+([Screenshot Placeholder] Capture Postman response with HTTP 201, server-calculated charge, and SP trackingId.) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 501.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 543.5 Tm
+(3. Postman Error Response \(400 or 409\)) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 527.5 Tm
+([Screenshot Placeholder] Capture Postman showing structured 400 \(non-operational hub/validation\) or 409 \(duplicate email\).) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 429.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 471.5 Tm
+(4. Vite Build Output) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 455.5 Tm
+([Screenshot Placeholder] Capture terminal showing npm run build output with separate AgentPanel-*.js chunk.) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 357.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 399.5 Tm
+(5. Chrome DevTools Network Tab \(Slow 3G\)) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 383.5 Tm
+([Screenshot Placeholder] Capture Network tab under Slow 3G proving AgentPanel chunk loads only when /agent opens.) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 285.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 327.5 Tm
+(6. Postman X-Cache MISS & HIT Headers) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 311.5 Tm
+([Screenshot Placeholder] Capture Postman response headers showing X-Cache: MISS and X-Cache: HIT on GET /hubs.) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 213.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 255.5 Tm
+(7. Console Logs \(Async EventEmitter\)) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 239.5 Tm
+([Screenshot Placeholder] Capture backend terminal showing [POST /api/v1/parcels] 201 logged before [NOTIFY] done.) Tj
+ET
+0.973 0.98 0.988 rg
+0.58 0.64 0.72 RG
+45 141.5 505 58 re B
+BT
+/F2 10 Tf
+0.078 0.129 0.239 rg
+1 0 0 1 58 183.5 Tm
+(8. MongoDB Saved Parcel Document) Tj
+ET
+BT
+/F1 8.5 Tf
+0.3 0.35 0.45 rg
+1 0 0 1 58 167.5 Tm
+([Screenshot Placeholder] Capture MongoDB Compass / mongosh showing a saved Parcel document in the parcels collection.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000334 00000 n 
+0000000480 00000 n 
+0000010726 00000 n 
+0000010872 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+14105
+%%EOF

@@ -46,4 +46,6 @@ const parcelSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+parcelSchema.index({ customerId: 1, createdAt: -1 });
+
 module.exports = mongoose.model("Parcel", parcelSchema);

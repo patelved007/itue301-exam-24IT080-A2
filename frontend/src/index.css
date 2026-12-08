@@ -716,7 +716,53 @@ select:focus {
   }
 }
 
-/* Agent Stats */
+/* Agent Operations */
+.agent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.agent-updated-section {
+  margin-top: 32px;
+}
+
+.hub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.hub-meta {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+.hub-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -757,6 +803,7 @@ select:focus {
 @media (max-width: 900px) {
   .login-layout,
   .book-grid,
+  .agent-grid,
   .stat-grid {
     grid-template-columns: 1fr;
   }

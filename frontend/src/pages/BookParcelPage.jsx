@@ -1,23 +1,53 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { addParcel } from "../data/parcelStore.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
-const ORIGIN_HUBS = [
-  "Ahmedabad Hub",
-  "Surat Hub",
-  "Vadodara Hub",
-  "Rajkot Hub",
-  "Mumbai Hub",
-];
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1";
 
 export default function BookParcelPage() {
+  const { token, logout } = useAuth();
   const navigate = useNavigate();
-  const [originHub, setOriginHub] = useState("");
+
+  const [hubs, setHubs] = useState([]);
+  const [hubsLoading, setHubsLoading] = useState(true);
+  const [originHubId, setOriginHubId] = useState("");
   const [destinationCity, setDestinationCity] = useState("");
   const [weightKg, setWeightKg] = useState("");
   const [serviceType, setServiceType] = useState("standard");
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [bookedTrackingId, setBookedTrackingId] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function fetchHubs() {
+      setHubsLoading(true);
+      try {
+        const response = await fetch(`${API_URL}/hubs`);
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to fetch hubs");
+        }
+        if (active) {
+          setHubs(data.hubs || data.data || (Array.isArray(data) ? data : []));
+        }
+      } catch {
+        if (active) {
+          setError("Unable to load origin hubs. Please try again.");
+        }
+      } finally {
+        if (active) {
+          setHubsLoading(false);
+        }
+      }
+    }
+
+    fetchHubs();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const weightValue = Number(weightKg) || 0;
   const baseRate = 50;
@@ -28,12 +58,12 @@ export default function BookParcelPage() {
   }
   charge = Math.round(charge);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
-    setSuccess("");
+    setBookedTrackingId("");
 
-    if (!originHub) {
+    if (!originHubId) {
       setError("Select an origin hub.");
       return;
     }
@@ -48,22 +78,45 @@ export default function BookParcelPage() {
       return;
     }
 
-    const trackingId = `SP${Date.now()}${Math.floor(100 + Math.random() * 900)}`;
-    addParcel({
-      trackingId,
-      originHub,
-      destinationCity: destinationCity.trim(),
-      weightKg: weightValue,
-      serviceType,
-      status: "booked",
-      charge,
-    });
+    setSubmitting(true);
+    try {
+      const response = await fetch(`${API_URL}/parcels`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          originHubId,
+          destinationCity: destinationCity.trim(),
+          weightKg: weightValue,
+          serviceType,
+        }),
+      });
 
-    setSuccess(`Parcel booked! Tracking ID: ${trackingId}`);
-    setOriginHub("");
-    setDestinationCity("");
-    setWeightKg("");
-    setServiceType("standard");
+      if (response.status === 401) {
+        logout();
+        navigate("/", { replace: true });
+        return;
+      }
+
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.message || "Unable to book parcel. Please try again.");
+        return;
+      }
+
+      const parcel = data.parcel || data.data || data;
+      setBookedTrackingId(parcel.trackingId || "");
+      setOriginHubId("");
+      setDestinationCity("");
+      setWeightKg("");
+      setServiceType("standard");
+    } catch {
+      setError("Network error while booking parcel. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -83,13 +136,21 @@ export default function BookParcelPage() {
             <label htmlFor="originHub">Origin Hub</label>
             <select
               id="originHub"
-              value={originHub}
-              onChange={(event) => setOriginHub(event.target.value)}
+              value={originHubId}
+              onChange={(event) => setOriginHubId(event.target.value)}
+              disabled={hubsLoading}
             >
-              <option value="">Select origin hub</option>
-              {ORIGIN_HUBS.map((hub) => (
-                <option key={hub} value={hub}>
-                  {hub}
+              <option value="">
+                {hubsLoading ? "Loading hubs..." : "Select origin hub"}
+              </option>
+              {hubs.map((hub) => (
+                <option
+                  key={hub._id}
+                  value={hub._id}
+                  disabled={!hub.isOperational}
+                >
+                  {hub.name} — {hub.city}
+                  {!hub.isOperational ? " (Inactive)" : ""}
                 </option>
               ))}
             </select>
@@ -138,15 +199,19 @@ export default function BookParcelPage() {
               {error}
             </p>
           )}
-          {success && (
+          {bookedTrackingId && (
             <p className="form-success" role="status">
-              {success}
+              Parcel booked successfully! Tracking ID: <strong>{bookedTrackingId}</strong>
             </p>
           )}
 
           <div className="form-actions">
-            <button type="submit" className="btn btn-primary">
-              Book Parcel
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={submitting}
+            >
+              {submitting ? "Booking..." : "Book Parcel"}
             </button>
             <button
               type="button"
@@ -161,7 +226,11 @@ export default function BookParcelPage() {
         <aside className="charge-card" aria-label="Live charge summary">
           <div className="charge-card-header">
             <p className="eyebrow">Live estimate</p>
-            <span className={`service-pill ${serviceType === "express" ? "service-pill-express" : ""}`}>
+            <span
+              className={`service-pill ${
+                serviceType === "express" ? "service-pill-express" : ""
+              }`}
+            >
               {serviceType === "express" ? "EXPRESS 1.5x" : "STANDARD 1.0x"}
             </span>
           </div>

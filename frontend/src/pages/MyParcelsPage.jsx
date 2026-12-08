@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ParcelCard from "../components/ParcelCard.jsx";
-import { cancelParcel, getParcels } from "../data/parcelStore.js";
+import { useAuth } from "../context/AuthContext.jsx";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1";
 
 const STATUS_OPTIONS = [
   "All",
@@ -13,21 +15,43 @@ const STATUS_OPTIONS = [
 ];
 
 export default function MyParcelsPage() {
+  const { token, logout } = useAuth();
+  const navigate = useNavigate();
+
   const [parcels, setParcels] = useState([]);
   const [statusFilter, setStatusFilter] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError("");
 
-    const timer = setTimeout(() => {
+    async function fetchMyParcels() {
+      setLoading(true);
+      setError("");
+
       try {
-        const data = getParcels();
+        const response = await fetch(`${API_URL}/parcels/my`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (response.status === 401) {
+          logout();
+          navigate("/", { replace: true });
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch parcels");
+        }
+
+        const data = await response.json();
+        const list = data.parcels || data.data || (Array.isArray(data) ? data : []);
         if (active) {
-          setParcels(data);
+          setParcels(list);
         }
       } catch {
         if (active) {
@@ -38,23 +62,51 @@ export default function MyParcelsPage() {
           setLoading(false);
         }
       }
-    }, 300);
+    }
+
+    fetchMyParcels();
 
     return () => {
       active = false;
-      clearTimeout(timer);
     };
-  }, []);
+  }, [token, logout, navigate]);
 
-  const handleCancel = (trackingId) => {
-    setParcels((prev) => {
-      cancelParcel(trackingId);
-      return prev.map((parcel) =>
-        parcel.trackingId === trackingId && parcel.status === "booked"
-          ? { ...parcel, status: "cancelled" }
-          : parcel
+  const handleCancel = async (trackingId) => {
+    setActionError("");
+    const target = parcels.find((parcel) => parcel.trackingId === trackingId);
+    if (!target || !target._id) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/parcels/${target._id}/cancel`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (response.status === 401) {
+        logout();
+        navigate("/", { replace: true });
+        return;
+      }
+
+      const data = await response.json();
+      if (!response.ok) {
+        setActionError(data.message || "Unable to cancel this parcel.");
+        return;
+      }
+
+      const updatedParcel = data.parcel || data.data || data;
+      setParcels((prev) =>
+        prev.map((parcel) =>
+          parcel._id === updatedParcel._id ? updatedParcel : parcel
+        )
       );
-    });
+    } catch {
+      setActionError("Network error while cancelling parcel. Please try again.");
+    }
   };
 
   const visibleParcels =
@@ -93,6 +145,12 @@ export default function MyParcelsPage() {
         <p className="results-summary">
           Showing <strong>{visibleParcels.length}</strong> of{" "}
           <strong>{parcels.length}</strong> shipments
+        </p>
+      )}
+
+      {actionError && (
+        <p className="form-error" role="alert">
+          {actionError}
         </p>
       )}
 
@@ -139,7 +197,7 @@ export default function MyParcelsPage() {
         <div className="parcel-grid">
           {visibleParcels.map((parcel) => (
             <ParcelCard
-              key={parcel.trackingId}
+              key={parcel._id || parcel.trackingId}
               trackingId={parcel.trackingId}
               destinationCity={parcel.destinationCity}
               weightKg={parcel.weightKg}

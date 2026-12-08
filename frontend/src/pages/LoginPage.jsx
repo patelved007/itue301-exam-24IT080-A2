@@ -12,12 +12,13 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   if (token) {
     return <Navigate to={getRedirectPath(role)} replace />;
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
 
@@ -41,7 +42,10 @@ export default function LoginPage() {
       return;
     }
 
-    const result = login(email, password);
+    setSubmitting(true);
+    const result = await login(email, password);
+    setSubmitting(false);
+
     if (!result.ok) {
       setError(result.message);
       return;
@@ -71,27 +75,31 @@ export default function LoginPage() {
         <p className="muted">Use your SwiftParcel account to continue.</p>
 
         <form onSubmit={handleSubmit} noValidate>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@swiftparcel.com"
-          />
+          <div className="form-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@swiftparcel.com"
+            />
+          </div>
 
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            placeholder="Enter password"
-          />
+          <div className="form-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Enter password"
+            />
+          </div>
 
           {error && (
             <p className="form-error" role="alert">
@@ -99,16 +107,14 @@ export default function LoginPage() {
             </p>
           )}
 
-          <button type="submit" className="btn btn-primary btn-full">
-            Login
+          <button
+            type="submit"
+            className="btn btn-primary btn-full"
+            disabled={submitting}
+          >
+            {submitting ? "Signing in..." : "Login"}
           </button>
         </form>
-
-        <div className="demo-box">
-          <p>Demo access</p>
-          <p>Customer: customer@swiftparcel.com / Swift@123</p>
-          <p>Agent: agent@swiftparcel.com / Swift@123</p>
-        </div>
       </div>
     </section>
   );

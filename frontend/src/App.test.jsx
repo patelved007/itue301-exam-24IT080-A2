@@ -201,6 +201,58 @@ describe("ProtectedRoute", () => {
     expect(screen.getByText("login-page")).toBeInTheDocument();
     expect(screen.queryByText("book-page")).not.toBeInTheDocument();
   });
+
+  it("redirects non-agent users on /agent to /my-parcels", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(global, "fetch").mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: true,
+        token: "jwt-cust-123",
+        role: "customer",
+        customer: { _id: "c1", name: "Aarav Shah", email: "aarav@swiftparcel.com" },
+      }),
+    });
+
+    function Harness() {
+      const { token, login } = useAuth();
+      return (
+        <div>
+          <button
+            type="button"
+            onClick={() => login("aarav@swiftparcel.com", "Swift@123")}
+          >
+            LoginCustomer
+          </button>
+          {token ? (
+            <ProtectedRoute requiredRole="agent">
+              <p>agent-only</p>
+            </ProtectedRoute>
+          ) : null}
+        </div>
+      );
+    }
+
+    render(
+      <MemoryRouter initialEntries={["/agent"]}>
+        <AuthProvider>
+          <Harness />
+          <Routes>
+            <Route path="/agent" element={null} />
+            <Route path="/my-parcels" element={<p>my-parcels-redirect-ok</p>} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    await user.click(screen.getByRole("button", { name: "LoginCustomer" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("my-parcels-redirect-ok")).toBeInTheDocument();
+    });
+    expect(screen.queryByText("agent-only")).not.toBeInTheDocument();
+  });
 });
 
 describe("BookParcelPage hubs and charge calculation", () => {

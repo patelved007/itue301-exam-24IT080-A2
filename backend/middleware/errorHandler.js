@@ -11,6 +11,7 @@ function errorHandler(err, req, res, _next) {
     return res.status(400).json({
       success: false,
       message: messages.join(" ") || "Validation failed.",
+      errors: messages,
     });
   }
 

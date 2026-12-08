@@ -35,9 +35,9 @@ async function bookParcel(req, res, next) {
 
     const hub = await Hub.findById(originHubId);
     if (!hub) {
-      return res.status(404).json({
+      return res.status(400).json({
         success: false,
-        message: "Origin hub not found.",
+        message: "Origin hub does not exist.",
       });
     }
 

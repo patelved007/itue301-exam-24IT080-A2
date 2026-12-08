@@ -235,7 +235,7 @@ export default function BookParcelPage() {
             </span>
           </div>
           <h2>₹{charge}</h2>
-          <p className="charge-subtitle">Estimated courier charge (rounded)</p>
+          <p className="charge-subtitle">Estimated charge: ₹{charge} (rounded)</p>
 
           <dl className="charge-breakdown">
             <div>

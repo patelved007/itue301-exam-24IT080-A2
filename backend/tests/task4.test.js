@@ -172,7 +172,7 @@ describe("Task 4: MongoDB Schemas, Indexing & Business Logic", () => {
         serviceType: "express",
       }),
     });
-    assert.equal(notFoundRes.status, 404);
+    assert.equal(notFoundRes.status, 400);
 
     const overweightRes = await fetch(`${baseUrl}/parcels`, {
       method: "POST",

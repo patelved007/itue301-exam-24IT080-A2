@@ -9,7 +9,7 @@ export default function ProtectedRoute({ children, requiredRole }) {
   }
 
   if (requiredRole && role !== requiredRole) {
-    return <Navigate to="/book" replace />;
+    return <Navigate to="/my-parcels" replace />;
   }
 
   return children;

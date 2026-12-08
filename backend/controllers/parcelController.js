@@ -1,0 +1,128 @@
+const Parcel = require("../models/Parcel");
+
+function calculateCharge(weightKg, serviceType) {
+  let charge = 50 + 20 * weightKg;
+  if (serviceType === "express") {
+    charge = charge * 1.5;
+  }
+  return Math.round(charge);
+}
+
+async function bookParcel(req, res, next) {
+  try {
+    const { originHubId, destinationCity, weightKg, serviceType } = req.body;
+    const trackingId = `SP${Date.now()}${Math.floor(100 + Math.random() * 900)}`;
+    const charge = calculateCharge(weightKg, serviceType);
+
+    const parcel = await Parcel.create({
+      trackingId,
+      customerId: req.user.id,
+      originHubId,
+      destinationCity: destinationCity.trim(),
+      weightKg,
+      serviceType,
+      charge,
+      status: "booked",
+    });
+
+    return res.status(201).json({
+      success: true,
+      parcel,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function getMyParcels(req, res, next) {
+  try {
+    const parcels = await Parcel.find({ customerId: req.user.id }).sort({
+      createdAt: -1,
+    });
+    return res.status(200).json({
+      success: true,
+      parcels,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function cancelParcel(req, res, next) {
+  try {
+    const parcel = await Parcel.findById(req.params.id);
+    if (!parcel) {
+      return res.status(404).json({
+        success: false,
+        message: "Parcel not found.",
+      });
+    }
+
+    if (parcel.customerId.toString() !== req.user.id) {
+      return res.status(403).json({
+        success: false,
+        message: "Forbidden: only the parcel owner can cancel this parcel.",
+      });
+    }
+
+    if (parcel.status !== "booked") {
+      return res.status(400).json({
+        success: false,
+        message: "Only parcels with 'booked' status can be cancelled.",
+      });
+    }
+
+    parcel.status = "cancelled";
+    await parcel.save();
+
+    return res.status(200).json({
+      success: true,
+      parcel,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function updateParcelStatus(req, res, next) {
+  try {
+    const { status } = req.body || {};
+    const parcel = await Parcel.findById(req.params.id);
+    if (!parcel) {
+      return res.status(404).json({
+        success: false,
+        message: "Parcel not found.",
+      });
+    }
+
+    const ALLOWED_NEXT = {
+      booked: "in-transit",
+      "in-transit": "out-for-delivery",
+      "out-for-delivery": "delivered",
+    };
+
+    if (ALLOWED_NEXT[parcel.status] !== status) {
+      return res.status(400).json({
+        success: false,
+        message: `Invalid status transition from '${parcel.status}' to '${status}'.`,
+      });
+    }
+
+    parcel.status = status;
+    await parcel.save();
+
+    return res.status(200).json({
+      success: true,
+      parcel,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+module.exports = {
+  bookParcel,
+  getMyParcels,
+  cancelParcel,
+  updateParcelStatus,
+};
